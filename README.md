@@ -1,0 +1,131 @@
+# Daily study checklist
+
+A small web app for working through a fixed sequence of courses: tick the days you studied, finish each course in order, and see your streaks, overall progress and a month calendar.
+
+It comes in two versions:
+
+- **`interactive/`**: the app you use yourself. Your progress is saved in your browser, or on your own computer if you run the [server](#from-your-computer-with-one-progress-for-all-your-devices) that comes with it.
+- **`view-only/`**: a read-only page that shows your progress to other people, from a file exported by the interactive app.
+
+Both are plain HTML, CSS and JavaScript, with no build step and nothing to install. The optional server is one Python file that needs nothing but Python.
+
+## How it works
+
+- **Courses go in order.** Only the first course is open at the start. Finishing a course opens the next one.
+- **Tick the days you studied.** Each open course has a tick box for the selected day. The streaks and the calendar are built from these ticks.
+- **Past days can be changed.** Choose a day in the calendar, or with the arrows next to the date, to tick it or to finish a course on it. Days after today can't be selected.
+- **Finishing can be undone**, but only for the last course you finished, and only until you tick a day on the next one.
+
+## Use it on your phone
+
+The app has to be served by a web server: downloading `index.html` and tapping it doesn't work. The simplest way is GitHub Pages, which is free and can be set up from your phone's browser.
+
+### With GitHub Pages
+
+1. **Fork this repository** to your own GitHub account.
+2. **Add your courses.** Edit `interactive/courses.json` in GitHub's web editor (see [Make it yours](#make-it-yours)).
+3. **Turn on Pages.** In your fork, go to Settings → Pages, choose "Deploy from a branch", pick the `main` branch and the `/ (root)` folder, and save.
+4. **Open the app.** After a minute or two it is at:
+
+   ```
+   https://<your-username>.github.io/<repository-name>/interactive/
+   ```
+
+5. **Add it to your home screen** (optional), with "Add to Home Screen" in your browser's share or menu options, so it opens like an app.
+
+On a free GitHub account, Pages needs a public repository, so your course list and the name in `settings.json` are visible to anyone.
+
+Pages also publishes the `view-only` folder, which in a new fork still shows the original author's name and progress. Make it your own, or delete the folder: see [Share your progress with the view-only site](#share-your-progress-with-the-view-only-site).
+
+### From your computer, on the same Wi-Fi
+
+This works without GitHub, but only while your computer is on and both devices are on the same network.
+
+1. On the computer, serve the `interactive` folder:
+
+   ```
+   cd interactive
+   python3 -m http.server 8000
+   ```
+
+   On Windows the command may be `python` or `py` instead of `python3`.
+
+2. Find the computer's local IP address (for example `192.168.1.20`):
+
+   - **Windows:** run `ipconfig` and look for "IPv4 Address".
+   - **macOS:** System Settings → Wi-Fi → Details, next to your network.
+   - **Linux:** run `hostname -I`.
+
+3. On the phone, open `http://192.168.1.20:8000`, with your own address.
+
+If the page doesn't load:
+
+- **Type `http://` in full.** Phone browsers often try `https://` first, which this server doesn't support. Lines of garbled characters printed by the server mean that is what happened.
+- **Check the computer's firewall.** It has to allow incoming connections on port 8000.
+- **Check your VPN.** A VPN on the computer may block local connections unless local network sharing is enabled in its settings.
+
+### From your computer, with one progress for all your devices
+
+Served as above, each browser keeps its own copy of your progress. With `server.py`, the progress is kept on the computer instead: your phone, your computer and the view-only page all show the same thing, with no exporting.
+
+1. If you forked this repository, delete the files in `view-only/progress-files/` first. They are someone else's progress, and the server opens the newest one.
+2. On the computer, from the repository's main folder (not `interactive`), start the server:
+
+   ```
+   python3 server.py
+   ```
+
+3. On the computer, the app is at `http://localhost:8000/interactive/`. On the phone, replace `localhost` with the computer's local IP address.
+
+Add `--port 8080` to use another port, or `--bind 127.0.0.1` to close the server to other devices. The tips above for a page that doesn't load apply here too.
+
+What is different with the server:
+
+- **Progress is saved on the computer**, in `view-only/progress-files/`, as the same file that Export makes. There is one file for each day you change something. Only the newest counts, so older ones can be deleted.
+- **The view-only page keeps up by itself**, at the same address ending in `/view-only/`. The copy on GitHub Pages doesn't: upload or commit the newest file to update it.
+- **Progress you already had moves over.** If the folder is empty the first time, the progress saved in the browser you open the app with is sent to the server.
+- **A device shows changes made on another** when you come back to it. If you change something on a device that had not caught up yet, it tells you, shows the newer progress and drops that one change.
+- **The computer has to be on**, with the server running. If it stops, the app says it could not save, and saves again once the server is back.
+- **There is no password.** Anyone on the same network who opens the address can change your progress, so use it on a network you trust.
+
+## Your progress stays on your device
+
+Unless you run `server.py`, progress is saved in the browser you use, for the address you opened the app at. It is not uploaded anywhere and does not sync between devices.
+
+- **Back it up.** The Export button, under "Progress file", downloads all your progress as a file. Browsers can clear saved data, and on iPhone this can happen to sites left unused for a while, so export from time to time.
+- **Move it to another device.** Export on one device and Import on the other. Importing replaces all the progress on that device, after asking you to confirm.
+- **A new address starts empty.** Opening the app at a different address (another port, another host) shows no progress until you import a file.
+
+## Make it yours
+
+- **`interactive/courses.json`** is the list of courses, in the order you will study them. Each has an `id`, a `name` and a `color`:
+
+  ```json
+  [
+    { "id": "first-course", "name": "First course", "color": "#4361d8" },
+    { "id": "second-course", "name": "Second course", "color": "#c4551f" }
+  ]
+  ```
+
+  White text sits on these colours, so pick ones dark enough to read.
+
+  The `id` is a short label of your choice, different for each course. Your progress is saved under it, so you can rename, recolour, reorder and add courses at any time, as long as each course keeps its `id`. Changing a course's `id`, or removing the course, drops its progress the next time you save or export.
+
+  If the app shows "courses.json could not be loaded", the file has a typing mistake, often a missing comma or quote. If it says each course needs an id of its own, an `id` is missing or used twice.
+
+- **`interactive/settings.json`** holds your `name`, which turns the title into "[name]'s daily study checklist". Leave it empty to keep the plain title.
+
+## Share your progress with the view-only site
+
+1. Copy `interactive/courses.json` to `view-only/courses.json`, so both have the same list.
+2. Set `name` and, optionally, a `timezone` label in `view-only/settings.json`. The label (for example `"CET"`) is shown as written next to "Latest update" and doesn't change any date.
+3. If you forked this repository, delete the files already in `view-only/progress-files/`. They are someone else's progress.
+4. Export from the interactive app and upload the file to `view-only/progress-files/`, keeping its name (`study-checklist-YYYY-MM-DD.json`). The page shows the newest file from the last 90 days.
+
+With `server.py`, step 4 happens by itself on your computer. Only the copy on GitHub still has to be updated by hand.
+
+With Pages on, the view-only site is at `https://<your-username>.github.io/<repository-name>/view-only/`.
+
+## License and credits
+
+The code is under the [MIT License](LICENSE). The font, Schibsted Grotesk, is under the SIL Open Font License instead (`fonts/OFL.txt` in each version's folder).
