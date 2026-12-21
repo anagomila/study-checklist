@@ -1,0 +1,33 @@
+[
+  {
+    "id": "fcc-responsive-web-design",
+    "name": "freeCodeCamp's Responsive Web Design",
+    "color": "#13806f"
+  },
+  {
+    "id": "fcc-javascript",
+    "name": "freeCodeCamp's JavaScript",
+    "color": "#0e7fa8"
+  },
+  {
+    "id": "odin-foundations",
+    "name": "The Odin Project's Foundations",
+    "color": "#4361d8"
+  },
+  { "id": "refactoring-ui", "name": "Refactoring UI", "color": "#7f4fd6" },
+  {
+    "id": "odin-full-stack-javascript",
+    "name": "The Odin Project's Full Stack JavaScript path",
+    "color": "#bf3d7c"
+  },
+  {
+    "id": "full-stack-open-0-7",
+    "name": "Full Stack Open, parts 0 to 7",
+    "color": "#c4551f"
+  },
+  {
+    "id": "full-stack-open-8-14",
+    "name": "Full Stack Open, parts 8 to 12 and 14",
+    "color": "#9a6d06"
+  }
+]

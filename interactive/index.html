@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- ------------------------ Page metadata ------------------------ -->
+
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Daily study checklist</title>
+
+    <!-- --------------------------- Styling --------------------------- -->
+
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <!-- ---------------------------- Icons ---------------------------- -->
+
+    <svg hidden>
+      <symbol id="icon-previous" viewBox="0 0 20 20">
+        <path d="M12 4 6 10l6 6" />
+      </symbol>
+
+      <symbol id="icon-next" viewBox="0 0 20 20">
+        <path d="m8 4 6 6-6 6" />
+      </symbol>
+
+      <symbol id="icon-check" viewBox="0 0 16 16">
+        <path stroke-width="3" d="m3 8.5 3.5 3.5L13 4.5" />
+      </symbol>
+
+      <symbol id="icon-lock" viewBox="0 0 14 14">
+        <rect x="2" y="6" width="10" height="7" rx="1.5" />
+        <path d="M4.5 6V4a2.5 2.5 0 0 1 5 0v2" />
+      </symbol>
+    </svg>
+
+    <!-- --------------------------- Header ---------------------------- -->
+
+    <header class="page-header">
+      <div class="container page-header__inner">
+        <div class="page-header__top">
+          <div>
+            <h1 class="page-header__title" id="page-title">
+              Daily study checklist
+            </h1>
+
+            <div aria-live="polite" aria-atomic="true">
+              <p class="page-header__day-label" id="day-label"></p>
+              <p class="page-header__day-title" id="day-title"></p>
+            </div>
+
+            <!-- ------------------- Day navigation -------------------- -->
+
+            <div class="day-nav" role="group" aria-label="Choose a day">
+              <button
+                class="button button--icon"
+                id="previous-day"
+                aria-label="Previous day"
+              >
+                <svg class="icon" width="20" height="20" aria-hidden="true">
+                  <use href="#icon-previous" />
+                </svg>
+              </button>
+
+              <button
+                class="button button--icon"
+                id="next-day"
+                aria-label="Next day"
+              >
+                <svg class="icon" width="20" height="20" aria-hidden="true">
+                  <use href="#icon-next" />
+                </svg>
+              </button>
+
+              <button class="button" id="back-to-today" hidden>
+                Back to today
+              </button>
+            </div>
+          </div>
+
+          <!-- --------------------- Streak stats ---------------------- -->
+
+          <dl class="stats">
+            <div class="stats__item">
+              <dt class="stats__label">Day streak</dt>
+              <dd class="stats__value" id="current-streak">0</dd>
+            </div>
+
+            <div class="stats__item">
+              <dt class="stats__label">Best streak</dt>
+              <dd class="stats__value" id="best-streak">0</dd>
+            </div>
+
+            <div class="stats__item">
+              <dt class="stats__label">Total days</dt>
+              <dd class="stats__value" id="total-days">0</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- --------------------- Course progress --------------------- -->
+
+        <section class="card progress" aria-label="Course progress">
+          <p class="progress__text">
+            <b class="progress__summary" id="progress-summary"></b>
+            <span class="progress__percent" id="progress-percent"></span>
+          </p>
+
+          <div
+            class="progress__bar"
+            id="progress-bar"
+            role="progressbar"
+            aria-label="Courses finished"
+          ></div>
+
+          <p class="progress__current-course" id="current-course"></p>
+        </section>
+      </div>
+    </header>
+
+    <!-- ------------------------ Main content ------------------------- -->
+
+    <main class="page-content">
+      <div class="container page-content__inner">
+        
+        <!-- ----------------------- Course list ----------------------- -->
+
+        <section aria-label="Courses">
+          <!-- role="list" keeps list semantics in Safari: -->
+          <ol class="course-list" id="courses" role="list"></ol>
+        </section>
+
+        <!-- ------------------------ Calendar ------------------------- -->
+
+        <div class="page-content__aside">
+          <section class="card calendar" aria-label="Calendar">
+            <div class="calendar__header">
+              <h2 class="calendar__title" id="month-title" aria-live="polite">
+                Calendar
+              </h2>
+
+              <button
+                class="button button--icon button--borderless"
+                id="previous-month"
+                aria-label="Previous month"
+              >
+                <svg class="icon" width="20" height="20" aria-hidden="true">
+                  <use href="#icon-previous" />
+                </svg>
+              </button>
+
+              <button
+                class="button button--icon button--borderless"
+                id="next-month"
+                aria-label="Next month"
+              >
+                <svg class="icon" width="20" height="20" aria-hidden="true">
+                  <use href="#icon-next" />
+                </svg>
+              </button>
+            </div>
+
+            <div
+              class="calendar__days"
+              id="calendar-days"
+              role="group"
+              aria-labelledby="month-title"
+              aria-describedby="calendar-hint"
+            ></div>
+
+            <p class="calendar__hint" id="calendar-hint">
+              Pick a day to tick it or change it. Colours match the courses.
+            </p>
+          </section>
+
+          <!-- --------------------- Progress file ----------------------- -->
+
+          <section class="card data" aria-labelledby="data-title">
+            <h2 class="data__title" id="data-title">Progress file</h2>
+
+            <p class="data__text" id="data-text">
+              Progress is saved in this browser. Export it to get the file for
+              the view-only site, or import a file to restore it.
+            </p>
+
+            <div class="data__actions">
+              <button class="button" id="export-progress">Export</button>
+              <button class="button" id="import-progress">Import</button>
+
+              <input
+                type="file"
+                id="import-file"
+                accept=".json,application/json"
+                hidden
+              />
+            </div>
+
+            <p class="data__status" id="data-status" role="status"></p>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <!-- --------------------------- Scripts --------------------------- -->
+
+    <script src="script.js"></script>
+  </body>
+</html>
