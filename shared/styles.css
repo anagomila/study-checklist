@@ -434,12 +434,14 @@ dd {
 
 .course__link {
   color: inherit;
-  text-decoration: none;
+  /* The underline is always there but invisible, so that it can fade in. */
+  text-decoration: underline transparent;
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.15s;
 }
 
 .course__link:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  text-decoration-color: currentColor;
 }
 
 .course__note {
