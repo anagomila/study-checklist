@@ -134,7 +134,7 @@ Unless you run `server.py`, progress is saved in the browser you use, for the ad
   These are optional:
 
   - `url`: the course's page. Its name becomes a link to it. Write the whole address, starting with `https://`.
-  - `proofUrl`: something to show for the course, such as a certificate, a repository or a project. Once the course is finished, a link to it appears below its name. In the view-only site, it takes the place of "Studied on this day".
+  - `proofUrl`: something to show for the course, such as a certificate, a repository or a project. Once the course is finished, a link to it appears below its name.
   - `proofText`: the text of that link, for example `"See the certificate"`. Without it, the link says "See the finished work".
 
   The `id` is a short label of your choice, different for each course. Your progress is saved under it, so you can rename, recolor, reorder and add courses at any time, as long as each course keeps its `id`. A course you have already started stays open, even if you add a new one before it. Changing a course's `id`, or removing the course, drops its progress the next time you save or export.

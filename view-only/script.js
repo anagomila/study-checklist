@@ -33,9 +33,9 @@ function studyStatusHtml(wasStudied) {
 }
 
 function courseControlsHtml(courseIndex, { isFinished, isOpen, wasStudied }) {
-  // The link to the proof takes the place of the status. The calendar still
-  // shows whether the day was studied.
-  if (isFinished && hasProof(courseIndex)) {
+  // From the finishing day on, the note says when the course was finished.
+  // The calendar still shows whether that day was studied.
+  if (isFinished) {
     return "";
   }
 

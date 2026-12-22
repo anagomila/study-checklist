@@ -318,8 +318,8 @@ function proofLinkHtml(courseIndex) {
 }
 
 /*
-  On the day a course is finished it is both finished and open,
-  so that day still shows whether it was studied.
+  On the day a course is finished it is both finished and open, so that the
+  interactive site still has its tick box on that day.
 */
 function courseHtml(course, courseIndex) {
   const finishedOn = progress.finished[courseIndex];
