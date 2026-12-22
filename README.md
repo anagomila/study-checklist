@@ -135,6 +135,8 @@ Unless you run `server.py`, progress is saved in the browser you use, for the ad
 
 Both sites use these two files, so you only edit them once.
 
+- **The link preview** is what chats and social networks show when you share the page. They can't read the settings, so edit it by hand, under "Link preview" at the top of `view-only/index.html` (and of `interactive/index.html`, if you share that one too). Put your name in `og:title`, and your own address in `og:image`: `https://<your-username>.github.io/<repository-name>/shared/preview.png`.
+
 ## Share your progress with the view-only site
 
 1. If you forked this repository, delete the files already in `view-only/progress-files/`. They are someone else's progress.
