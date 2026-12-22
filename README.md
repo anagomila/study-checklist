@@ -7,6 +7,8 @@ It comes in two versions:
 - **`interactive/`**: the app you use yourself. Your progress is saved in your browser, or on your own computer if you run the [server](#from-your-computer-with-one-progress-for-all-your-devices) that comes with it.
 - **`view-only/`**: a read-only page that shows your progress to other people, from a file exported by the interactive app.
 
+What they have in common, such as your list of courses and your settings, is in **`shared/`**. Both need that folder next to them.
+
 Both are plain HTML, CSS and JavaScript, with no build step and nothing to install. The optional server is one Python file that needs nothing but Python.
 
 ## How it works
@@ -23,7 +25,7 @@ The app has to be served by a web server: downloading `index.html` and tapping i
 ### With GitHub Pages
 
 1. **Fork this repository** to your own GitHub account.
-2. **Add your courses.** Edit `interactive/courses.json` in GitHub's web editor (see [Make it yours](#make-it-yours)).
+2. **Add your courses and your name.** Edit `shared/courses.json` and `shared/settings.json` in GitHub's web editor (see [Make it yours](#make-it-yours)). Until you do, the page shows the original author's.
 3. **Turn on Pages.** In your fork, go to Settings → Pages, choose "Deploy from a branch", pick the `main` branch and the `/ (root)` folder, and save.
 4. **Open the app.** After a minute or two it is at:
 
@@ -33,18 +35,17 @@ The app has to be served by a web server: downloading `index.html` and tapping i
 
 5. **Add it to your home screen** (optional), with "Add to Home Screen" in your browser's share or menu options, so it opens like an app.
 
-On a free GitHub account, Pages needs a public repository, so your course list and the name in `settings.json` are visible to anyone.
+On a free GitHub account, Pages needs a public repository, so your course list and the name in `shared/settings.json` are visible to anyone.
 
-Pages also publishes the `view-only` folder, which in a new fork still shows the original author's name and progress. Make it your own, or delete the folder: see [Share your progress with the view-only site](#share-your-progress-with-the-view-only-site).
+Pages also publishes the `view-only` folder, which in a new fork still shows the original author's progress. Make it your own, or delete the folder: see [Share your progress with the view-only site](#share-your-progress-with-the-view-only-site).
 
 ### From your computer, on the same Wi-Fi
 
 This works without GitHub, but only while your computer is on and both devices are on the same network.
 
-1. On the computer, serve the `interactive` folder:
+1. On the computer, from the repository's main folder (not `interactive`), start a server:
 
    ```
-   cd interactive
    python3 -m http.server 8000
    ```
 
@@ -56,10 +57,11 @@ This works without GitHub, but only while your computer is on and both devices a
    - **macOS:** System Settings → Wi-Fi → Details, next to your network.
    - **Linux:** run `hostname -I`.
 
-3. On the phone, open `http://192.168.1.20:8000`, with your own address.
+3. On the phone, open `http://192.168.1.20:8000/interactive/`, with your own address.
 
 If the page doesn't load:
 
+- **Check the folder.** A page with no colours or progress means the server was started inside `interactive`. Start it from the main folder, which also contains `shared`.
 - **Type `http://` in full.** Phone browsers often try `https://` first, which this server doesn't support. Lines of garbled characters printed by the server mean that is what happened.
 - **Check the computer's firewall.** It has to allow incoming connections on port 8000.
 - **Check your VPN.** A VPN on the computer may block local connections unless local network sharing is enabled in its settings.
@@ -98,7 +100,7 @@ Unless you run `server.py`, progress is saved in the browser you use, for the ad
 
 ## Make it yours
 
-- **`interactive/courses.json`** is the list of courses, in the order you will study them. Each has an `id`, a `name` and a `color`:
+- **`shared/courses.json`** is the list of courses, in the order you will study them. Each has an `id`, a `name` and a `color`:
 
   ```json
   [
@@ -113,19 +115,24 @@ Unless you run `server.py`, progress is saved in the browser you use, for the ad
 
   If the app shows "courses.json could not be loaded", the file has a typing mistake, often a missing comma or quote. If it says each course needs an id of its own, an `id` is missing or used twice.
 
-- **`interactive/settings.json`** holds your `name`, which turns the title into "[name]'s daily study checklist". Leave it empty to keep the plain title.
+- **`shared/settings.json`** has the settings, which are all optional:
+
+  | Setting | What it does |
+  | --- | --- |
+  | `name` | Turns the title into "[name]'s daily study checklist". Leave it empty to keep the plain title. |
+  | `timezone` | A label, for example `"CET"`, shown as written next to "Latest update" in the view-only site. It doesn't change any date. |
+
+Both sites use these two files, so you only edit them once.
 
 ## Share your progress with the view-only site
 
-1. Copy `interactive/courses.json` to `view-only/courses.json`, so both have the same list.
-2. Set `name` and, optionally, a `timezone` label in `view-only/settings.json`. The label (for example `"CET"`) is shown as written next to "Latest update" and doesn't change any date.
-3. If you forked this repository, delete the files already in `view-only/progress-files/`. They are someone else's progress.
-4. Export from the interactive app and upload the file to `view-only/progress-files/`, keeping its name (`study-checklist-YYYY-MM-DD.json`). The page shows the newest file from the last 90 days.
+1. If you forked this repository, delete the files already in `view-only/progress-files/`. They are someone else's progress.
+2. Export from the interactive app and upload the file to `view-only/progress-files/`, keeping its name (`study-checklist-YYYY-MM-DD.json`). The page shows the newest file from the last 90 days.
 
-With `server.py`, step 4 happens by itself on your computer. Only the copy on GitHub still has to be updated by hand.
+With `server.py`, step 2 happens by itself on your computer. Only the copy on GitHub still has to be updated by hand.
 
 With Pages on, the view-only site is at `https://<your-username>.github.io/<repository-name>/view-only/`.
 
 ## License and credits
 
-The code is under the [MIT License](LICENSE). The font, Schibsted Grotesk, is under the SIL Open Font License instead (`fonts/OFL.txt` in each version's folder).
+The code is under the [MIT License](LICENSE). The font, Schibsted Grotesk, is under the SIL Open Font License instead (`shared/fonts/OFL.txt`).
