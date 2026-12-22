@@ -782,8 +782,10 @@ async function importProgress(file) {
 
   progress = importedProgress;
   isProgressUnreadable = false;
-  saveProgress();
+
+  // Shown before saving, so that a message about a failed save replaces it.
   showDataStatus(`Imported ${file.name}`);
+  saveProgress();
   selectDay(today);
 }
 
