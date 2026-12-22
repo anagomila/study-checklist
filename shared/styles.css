@@ -531,18 +531,27 @@ dd {
   aspect-ratio: 1;
   min-height: 0; /* Lets days shrink with their column instead of overlapping. */
   padding: 0;
-  border: 0;
+  border-color: transparent;
   border-radius: 50%;
   font-size: var(--font-size-small);
   font-variant-numeric: tabular-nums;
 }
 
-.calendar__day:hover:not(:disabled) {
+.calendar__day:hover:not(:disabled, .calendar__day--studied) {
+  border-color: transparent;
   background: var(--track);
 }
 
-/* The background of a studied day is set in script.js. */
+/* script.js sets --day-colors: the colours of the courses studied that day. Two
+   see-through layers of the card's colour soften them, and the one that leaves
+   out the border is stronger, so the border stands out a little. */
 .calendar__day--studied {
+  --fill-softener: color-mix(in srgb, var(--card) 45%, transparent);
+  --border-softener: color-mix(in srgb, var(--card) 30%, transparent);
+  background:
+    linear-gradient(var(--fill-softener), var(--fill-softener)) padding-box,
+    linear-gradient(var(--border-softener), var(--border-softener)) border-box,
+    var(--day-colors) border-box;
   color: #fff;
   font-weight: 600;
 }
@@ -551,7 +560,7 @@ dd {
 .calendar__day--newest::after {
   content: "";
   position: absolute;
-  bottom: calc(18% - 1px);
+  bottom: calc(18% - 2px);
   left: 50%;
   width: 4px;
   height: 4px;
@@ -564,7 +573,7 @@ dd {
 .calendar__day--selected::before {
   content: "";
   position: absolute;
-  inset: -1px;
+  inset: -2px; /* The day's own border takes 1px. */
   border: 2px solid var(--text);
   border-radius: 50%;
 }

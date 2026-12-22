@@ -371,7 +371,8 @@ function renderCourses() {
 /* ----------------------------- Calendar ----------------------------- */
 
 // Returns a diagonal stripe for each colour, or a plain colour for just one.
-function calendarDayBackground(colors) {
+// styles.css shows them softened, in the background and the border of the day.
+function calendarDayStyle(colors) {
   if (colors.length === 0) {
     return "";
   }
@@ -384,7 +385,7 @@ function calendarDayBackground(colors) {
     return `${color} ${start}% ${end}%`;
   });
 
-  return `background: linear-gradient(135deg, ${stripes.join(", ")})`;
+  return `--day-colors: linear-gradient(135deg, ${stripes.join(", ")})`;
 }
 
 function calendarDayHtml(day) {
@@ -404,9 +405,7 @@ function calendarDayHtml(day) {
     : "not ticked";
 
   // Courses share a day when one is finished and the next one started.
-  const backgroundStyle = calendarDayBackground(
-    studiedCourses.map(courseColor),
-  );
+  const dayStyle = calendarDayStyle(studiedCourses.map(courseColor));
 
   const classNames = ["button", "calendar__day"];
   if (wasStudied) {
@@ -428,7 +427,7 @@ function calendarDayHtml(day) {
       id="day-${day}"
       data-day="${day}"
       class="${classNames.join(" ")}"
-      style="${backgroundStyle}"
+      style="${dayStyle}"
       aria-pressed="${isSelected}"
       aria-label="${dateText}, ${studiedText}"
       ${currentAttribute}
