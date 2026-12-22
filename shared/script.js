@@ -232,6 +232,17 @@ function renderProgress() {
     ? "Well done!"
     : `<b class="progress__now">Now:</b> ${courseNameHtml(currentCourseIndex)}`;
 
+  // For the gradient at the top of the page. After the last course is finished,
+  // its colour stays.
+  const lastCourseIndex = courses.length - 1;
+  const gradientCourseIndex = isEverythingFinished
+    ? lastCourseIndex
+    : currentCourseIndex;
+  document.documentElement.style.setProperty(
+    "--current-course-color",
+    courseColor(gradientCourseIndex),
+  );
+
   const progressBar = byId("progress-bar");
   progressBar.setAttribute("aria-valuemax", courses.length);
   progressBar.setAttribute("aria-valuenow", finishedCount);

@@ -13,10 +13,12 @@
   --background: light-dark(#faf9f6, #121212);
   --card: light-dark(#fff, #1a1a1a);
   --text: light-dark(#1c1b19, #ecebe7);
-  --muted: light-dark(#76736b, #9d9a92);
+  --muted: light-dark(#6b6860, #9d9a92);
   --border: light-dark(#e9e6df, #2b2b29);
   --track: light-dark(#eeebe4, #262624);
   --focus-ring: light-dark(#1c1b19, #fff);
+  /* script.js sets the course's colour once the page has loaded. */
+  --current-course-color: var(--background);
 }
 
 /* ------------------------------- Base ------------------------------- */
@@ -29,7 +31,12 @@
 body {
   margin: 0;
   padding-inline: max(5vw, 16px);
-  background: var(--background);
+  background: var(--background)
+    linear-gradient(
+      color-mix(in srgb, var(--current-course-color) 16%, var(--background)),
+      var(--background)
+    )
+    top / 100% 200px no-repeat;
   color: var(--text);
   font:
     16px/1.5 Schibsted,
@@ -187,6 +194,11 @@ dd {
 .day-nav {
   display: flex;
   gap: 6px;
+}
+
+/* Keeps the buttons visible on the gradient. */
+.day-nav .button {
+  background: var(--card);
 }
 
 /* When the arrows are at the right of the page, "Back to…" goes before them, so
