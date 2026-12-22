@@ -289,23 +289,9 @@ dd {
 
 /* ------------------------- Course progress -------------------------- */
 
-.progress__text {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 12px;
-  margin-bottom: 14px;
-}
-
 .progress__summary {
+  margin-bottom: 14px;
   font-weight: 600;
-}
-
-.progress__percent {
-  font-size: 22px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  font-variant-numeric: tabular-nums;
 }
 
 .progress__bar {

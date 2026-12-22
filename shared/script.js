@@ -223,11 +223,9 @@ function renderProgress() {
   // The current course is the first one that is not finished.
   const currentCourseIndex = progress.finished.indexOf(null);
   const isEverythingFinished = currentCourseIndex === -1;
-  const percentFinished = Math.round((finishedCount / courses.length) * 100);
 
   byId("progress-summary").textContent =
     `${finishedCount} of ${courses.length} ${settings.itemName.plural} finished`;
-  byId("progress-percent").textContent = `${percentFinished}%`;
   byId("current-course").innerHTML = isEverythingFinished
     ? "Well done!"
     : `<b class="progress__now">Now:</b> ${courseNameHtml(currentCourseIndex)}`;
