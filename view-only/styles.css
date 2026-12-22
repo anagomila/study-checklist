@@ -1,10 +1,10 @@
-/* Only what the view-only site adds to ../shared/styles.css, which the page
-   loads first. */
+/*
+  Only what the view-only site adds to ../shared/styles.css,
+  which the page loads first.
+*/
 
 /* ----------------------------- Calendar ----------------------------- */
 
-/* In one column the calendar keeps the width it has in two, so its days do
-   not grow with the page. */
 @media (max-width: 900px) {
   .calendar {
     width: 100%;

@@ -181,7 +181,6 @@ dd {
   gap: 16px 40px;
 }
 
-/* From this width, the longest date fits beside the arrows and "Back to…". */
 @media (min-width: 1100px) {
   .page-header__top {
     display: flex;
@@ -214,7 +213,6 @@ dd {
   letter-spacing: -0.03em;
 }
 
-/* With the arrows below the date, the header needs more space between its parts. */
 @media (max-width: 1099px) {
   .page-header__inner {
     gap: 32px;
@@ -245,8 +243,6 @@ dd {
   background: var(--card);
 }
 
-/* When the arrows are at the right of the page, "Back to…" goes before them, so
-   that they do not move when it appears. */
 @media (min-width: 1100px) {
   .day-nav__back {
     order: -1;
@@ -553,9 +549,11 @@ dd {
   background: var(--track);
 }
 
-/* script.js sets --day-colors: the colours of the courses studied that day. Two
-   see-through layers of the card's colour soften them, and the one that leaves
-   out the border is stronger, so the border stands out a little. */
+/*
+  script.js sets --day-colors: the colours of the courses studied that day.
+  Two see-through layers of the card's colour soften them, and the one that
+  leaves out the border is stronger, so the border stands out a little.
+*/
 .calendar__day--studied {
   --fill-softener: color-mix(in srgb, var(--card) 45%, transparent);
   --border-softener: color-mix(in srgb, var(--card) 30%, transparent);

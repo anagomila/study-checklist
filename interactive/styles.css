@@ -1,5 +1,7 @@
-/* Only what the interactive site adds to ../shared/styles.css, which the page
-   loads first. */
+/*
+  Only what the interactive site adds to ../shared/styles.css,
+  which the page loads first.
+*/
 
 /* ------------------------------ Layout ------------------------------ */
 
@@ -8,8 +10,6 @@
   gap: 20px;
 }
 
-/* Between one column and two, the calendar and the progress file share a row,
-   so the calendar's days do not grow with the page. */
 @media (min-width: 600px) and (max-width: 900px) {
   .page-content__aside {
     grid-template-columns: 1fr 1fr;
