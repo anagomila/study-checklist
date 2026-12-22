@@ -582,7 +582,13 @@ async function start() {
     return;
   }
 
-  progress = progressFromFile(withCourseIds(latestFile.progress));
+  try {
+    progress = progressFromFile(withCourseIds(latestFile.progress));
+  } catch {
+    byId("day-label").textContent = "The newest progress file could not be read";
+    return;
+  }
+
   latestDay = latestFile.day;
 
   enableButtons();
