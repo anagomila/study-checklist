@@ -3,6 +3,7 @@ const STORAGE_KEY = "study-checklist-progress";
 const EXPORT_VERSION = 4;
 // Relative, so it works wherever the site's folder is served from.
 const SERVER_URL = "../api/progress";
+const ONE_MINUTE = 60 * 1000; // milliseconds
 
 const byId = (id) => document.getElementById(id);
 
@@ -1071,7 +1072,13 @@ async function start() {
   });
 
   // Coming back to this window does not always change its visibility.
-  window.addEventListener("focus", refreshFromServer);
+  window.addEventListener("focus", () => {
+    followToday();
+    refreshFromServer();
+  });
+
+  // The page may also stay visible past midnight, without any of these events.
+  setInterval(followToday, ONE_MINUTE);
 
   // Keeps this tab up to date when another tab changes the progress.
   window.addEventListener("storage", (event) => {
