@@ -258,6 +258,10 @@ dd {
   font-size: 15px;
 }
 
+.progress__now {
+  font-weight: 600;
+}
+
 /* -------------- Main: course list beside the calendar --------------- */
 
 .page-content {
@@ -286,7 +290,7 @@ dd {
 .goal__title {
   color: var(--muted);
   font-size: 15px;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .goal__text {

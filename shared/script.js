@@ -228,9 +228,9 @@ function renderProgress() {
   byId("progress-summary").textContent =
     `${finishedCount} of ${courses.length} ${settings.itemName.plural} finished`;
   byId("progress-percent").textContent = `${percentFinished}%`;
-  byId("current-course").textContent = isEverythingFinished
+  byId("current-course").innerHTML = isEverythingFinished
     ? "Well done!"
-    : `Now: ${courses[currentCourseIndex].name}`;
+    : `<b class="progress__now">Now:</b> ${courseNameHtml(currentCourseIndex)}`;
 
   const progressBar = byId("progress-bar");
   progressBar.setAttribute("aria-valuemax", courses.length);
