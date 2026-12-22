@@ -1,15 +1,15 @@
 # Daily study checklist
 
-**A page that shows the world what you are studying.** Share one link, and anyone can see the courses you are working through, your streaks and the days you studied. You tick off each day in a small app of your own, and upload its progress file when you want the page to catch up.
+**A page that shows the world what you are studying.** Share one link, and anyone can see the courses you are working through, your streaks and the days you studied. You check off each day in a small app of your own, and upload its progress file when you want the page to catch up.
 
-![The view-only page on a computer, with two of seven courses finished, a nine-day streak, links to certificates and a calendar coloured by course](docs/screenshots/view-only-desktop.png)
+![The view-only page on a computer, with two of seven courses finished, a nine-day streak, links to certificates and a calendar colored by course](docs/screenshots/view-only-desktop.png)
 
 *The page you share, with sample progress. [See mine live](https://anagomila.github.io/study-checklist/view-only/).*
 
 Put the link in your GitHub profile, your portfolio or a chat with friends. Visitors can:
 
 - see **how far you are**: the courses finished, the one you are on and the ones still to come;
-- look through **the days you studied**, in a calendar coloured by course;
+- look through **the days you studied**, in a calendar colored by course;
 - open **what you made**, if you add links to your certificates, repositories or projects;
 - read **the goal** behind it all, in your own words.
 
@@ -17,9 +17,9 @@ They can look, but not change anything.
 
 ## Two pages: one for you, one to share
 
-| `interactive/`: you tick your days | `view-only/`: everyone else sees them |
+| `interactive/`: you check off your days | `view-only/`: everyone else sees them |
 | :---: | :---: |
-| <img src="docs/screenshots/interactive-phone.png" width="300" alt="The interactive app on a phone, with a tick box for today and a button to finish the current course"> | <img src="docs/screenshots/view-only-phone.png" width="300" alt="The view-only page on a phone, showing the same course as studied, with nothing to tick"> |
+| <img src="docs/screenshots/interactive-phone.png" width="300" alt="The interactive app on a phone, with a checkbox for today and a button to finish the current course"> | <img src="docs/screenshots/view-only-phone.png" width="300" alt="The view-only page on a phone, showing the same course as studied, with nothing to check off"> |
 
 - **`interactive/`** is the app you use yourself. Your progress is saved in your browser, or on your own computer if you run the [server](#from-your-computer-with-one-progress-for-all-your-devices) that comes with it.
 - **`view-only/`** is the page you share. It shows the progress in a file exported by the interactive app: see [Share your progress with the view-only site](#share-your-progress-with-the-view-only-site).
@@ -33,9 +33,9 @@ To make your own, start with [GitHub Pages](#with-github-pages), which is free a
 ## How it works
 
 - **Courses go in order.** Only the first course is open at the start. Finishing a course opens the next one.
-- **Tick the days you studied.** Each open course has a tick box for the selected day. The streaks and the calendar are built from these ticks.
-- **Past days can be changed.** Choose a day in the calendar, or with the arrows next to the date, to tick it or to finish a course on it. Days after today can't be selected.
-- **Finishing can be undone**, but only for the last course you finished, and only until you tick a day on the next one.
+- **Check off the days you studied.** Each open course has a checkbox for the selected day. The streaks and the calendar are built from these days.
+- **Past days can be changed.** Choose a day in the calendar, or with the arrows next to the date, to check it off or to finish a course on it. Days after today can't be selected.
+- **Finishing can be undone**, but only for the last course you finished, and only until you check off a day on the next one.
 
 ## Use it on your phone
 
@@ -80,7 +80,7 @@ This works without GitHub, but only while your computer is on and both devices a
 
 If the page doesn't load:
 
-- **Check the folder.** A page with no colours or progress means the server was started inside `interactive`. Start it from the main folder, which also contains `shared`.
+- **Check the folder.** A page with no colors or progress means the server was started inside `interactive`. Start it from the main folder, which also contains `shared`.
 - **Type `http://` in full.** Phone browsers often try `https://` first, which this server doesn't support. Lines of garbled characters printed by the server mean that is what happened.
 - **Clear old files.** If only the title shows after an update, the browser is mixing old and new files. Clear its cached files, but not its site data: that is where your progress is.
 - **Check the computer's firewall.** It has to allow incoming connections on port 8000.
@@ -129,7 +129,7 @@ Unless you run `server.py`, progress is saved in the browser you use, for the ad
   ]
   ```
 
-  White text sits on these colours, so pick ones dark enough to read.
+  White text sits on these colors, so pick ones dark enough to read.
 
   These are optional:
 
@@ -137,7 +137,7 @@ Unless you run `server.py`, progress is saved in the browser you use, for the ad
   - `proofUrl`: something to show for the course, such as a certificate, a repository or a project. Once the course is finished, a link to it appears below its name. In the view-only site, it takes the place of "Studied on this day".
   - `proofText`: the text of that link, for example `"See the certificate"`. Without it, the link says "See the finished work".
 
-  The `id` is a short label of your choice, different for each course. Your progress is saved under it, so you can rename, recolour, reorder and add courses at any time, as long as each course keeps its `id`. A course you have already started stays open, even if you add a new one before it. Changing a course's `id`, or removing the course, drops its progress the next time you save or export.
+  The `id` is a short label of your choice, different for each course. Your progress is saved under it, so you can rename, recolor, reorder and add courses at any time, as long as each course keeps its `id`. A course you have already started stays open, even if you add a new one before it. Changing a course's `id`, or removing the course, drops its progress the next time you save or export.
 
   If the app shows "courses.json could not be loaded", the file has a typing mistake, often a missing comma or quote. If it says each course needs an id of its own, an `id` is missing or used twice.
 
