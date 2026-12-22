@@ -180,13 +180,22 @@ class StudyChecklistHandler(SimpleHTTPRequestHandler):
 
         return any(name.startswith(".") for name in names_in_path)
 
+    def end_headers(self):
+        """Adds a header to every answer, just before its headers are sent.
+
+        Without it, a browser may keep using its saved copy of a file for hours
+        after an update. A page with some old and some new files does not work.
+        "no-cache" lets it save a copy, but it has to ask if there is a new one.
+        """
+        self.send_header("Cache-Control", "no-cache")
+        super().end_headers()
+
     def send_json(self, status, answer):
         answer_content = json.dumps(answer).encode("utf-8")
 
         self.send_response(status)
         self.send_header("Content-Type", "application/json")
         self.send_header("Content-Length", str(len(answer_content)))
-        self.send_header("Cache-Control", "no-store")
         self.end_headers()
         self.wfile.write(answer_content)
 
