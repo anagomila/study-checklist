@@ -102,7 +102,11 @@
 
         <!-- --------------------- Course progress --------------------- -->
 
-        <section class="card progress" aria-label="Course progress">
+        <section
+          class="card progress"
+          id="progress-card"
+          aria-label="Course progress"
+        >
           <p class="progress__text">
             <b class="progress__summary" id="progress-summary"></b>
             <span class="progress__percent" id="progress-percent"></span>
@@ -127,7 +131,7 @@
         
         <!-- ----------------------- Course list ----------------------- -->
 
-        <section aria-label="Courses">
+        <section id="course-section" aria-label="Courses">
           <!-- role="list" keeps list semantics in Safari: -->
           <ol class="course-list" id="courses" role="list"></ol>
         </section>
@@ -170,7 +174,8 @@
           ></div>
 
           <p class="calendar__hint" id="calendar-hint">
-            Pick a day to see what was studied. Colours match the courses.
+            Pick a day to see what was studied. Colours match the
+            <span id="calendar-hint-items">courses</span>.
           </p>
         </section>
       </div>

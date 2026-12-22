@@ -1,4 +1,5 @@
 {
   "name": "Ana Gomila",
-  "timezone": "CET"
+  "timezone": "CET",
+  "itemName": { "singular": "course", "plural": "courses" }
 }

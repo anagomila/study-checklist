@@ -320,7 +320,9 @@ async function importProgress(file) {
     const fileData = JSON.parse(await file.text());
     importedProgress = readProgress(fileData);
   } catch {
-    showDataStatus(`${file.name} is not a progress file for these courses.`);
+    showDataStatus(
+      `${file.name} is not a progress file for these ${settings.itemName.plural}.`,
+    );
     return;
   }
 

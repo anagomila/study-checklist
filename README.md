@@ -121,6 +121,7 @@ Unless you run `server.py`, progress is saved in the browser you use, for the ad
   | --- | --- |
   | `name` | Turns the title into "[name]'s daily study checklist". Leave it empty to keep the plain title. |
   | `timezone` | A label, for example `"CET"`, shown as written next to "Latest update" in the view-only site. It doesn't change any date. |
+  | `itemName` | The word the page uses for a course, as `{ "singular": "curriculum", "plural": "curricula" }`. Both forms are needed. The files keep their names. |
 
 Both sites use these two files, so you only edit them once.
 

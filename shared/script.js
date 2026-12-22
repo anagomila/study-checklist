@@ -11,6 +11,12 @@
 
 const WEEKDAYS = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"];
 
+const DEFAULT_SETTINGS = {
+  name: "",
+  timezone: "",
+  itemName: { singular: "course", plural: "courses" },
+};
+
 const byId = (id) => document.getElementById(id);
 
 /* -------------------------------- Dates --------------------------------
@@ -50,7 +56,10 @@ function monthOf(day) {
 }
 
 /* -------------------------------- State --------------------------------
-  "settings" comes from settings.json: { name, timezone }, both optional.
+  "settings" comes from settings.json, where each setting is optional: the ones
+  that are missing have their value from DEFAULT_SETTINGS.
+  settings.itemName is only the word shown on the page: in the code and in the
+  files, an item is always called a course.
   "courses" comes from courses.json: [{ id, name, color }, ...].
   progress.finished[i] is the day course "i" was finished, or null.
   progress.days[day] lists the indexes of the courses studied that day.
@@ -58,7 +67,7 @@ function monthOf(day) {
   site, and the day of the newest progress file in the view-only site.
 */
 
-let settings = { name: "", timezone: "" };
+let settings = DEFAULT_SETTINGS;
 let courses = [];
 let progress = { finished: [], days: {} };
 let newestDay = dateToDay(new Date());
@@ -206,7 +215,7 @@ function renderProgress() {
   const percentFinished = Math.round((finishedCount / courses.length) * 100);
 
   byId("progress-summary").textContent =
-    `${finishedCount} of ${courses.length} courses finished`;
+    `${finishedCount} of ${courses.length} ${settings.itemName.plural} finished`;
   byId("progress-percent").textContent = `${percentFinished}%`;
   byId("current-course").textContent = isEverythingFinished
     ? "Well done!"
@@ -542,11 +551,15 @@ async function loadSettings() {
   const response = await fetch("../shared/settings.json", {
     cache: "no-store",
   });
-  const { name, timezone } = await response.json();
+  const { name, timezone, itemName } = await response.json();
+
+  // With only one of the two words, the page would mix it with "course".
+  const hasBothItemNames = Boolean(itemName?.singular && itemName?.plural);
 
   return {
     name: String(name ?? "").trim(),
     timezone: String(timezone ?? "").trim(),
+    itemName: hasBothItemNames ? itemName : DEFAULT_SETTINGS.itemName,
   };
 }
 
@@ -561,6 +574,26 @@ function showName() {
   document.title = title;
 }
 
+function capitalize(text) {
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
+// Replaces "course" in the texts that are written in index.html.
+function showItemName() {
+  const { singular, plural } = settings.itemName;
+
+  byId("progress-card").setAttribute(
+    "aria-label",
+    `${capitalize(singular)} progress`,
+  );
+  byId("progress-bar").setAttribute(
+    "aria-label",
+    `${capitalize(plural)} finished`,
+  );
+  byId("course-section").setAttribute("aria-label", capitalize(plural));
+  byId("calendar-hint-items").textContent = plural;
+}
+
 function showLoadingMessage(message) {
   byId("day-label").textContent = message;
 }
@@ -571,6 +604,7 @@ async function loadSettingsAndCourses() {
   // If settings.json cannot be loaded, the default settings stay.
   settings = await loadSettings().catch(() => settings);
   showName();
+  showItemName();
 
   courses = await loadCourses().catch(() => []);
   if (courses.length === 0) {
