@@ -109,7 +109,7 @@ Unless you run `server.py`, progress is saved in the browser you use, for the ad
 
   White text sits on these colours, so pick ones dark enough to read.
 
-  The `id` is a short label of your choice, different for each course. Your progress is saved under it, so you can rename, recolour, reorder and add courses at any time, as long as each course keeps its `id`. Changing a course's `id`, or removing the course, drops its progress the next time you save or export.
+  The `id` is a short label of your choice, different for each course. Your progress is saved under it, so you can rename, recolour, reorder and add courses at any time, as long as each course keeps its `id`. A course you have already started stays open, even if you add a new one before it. Changing a course's `id`, or removing the course, drops its progress the next time you save or export.
 
   If the app shows "courses.json could not be loaded", the file has a typing mistake, often a missing comma or quote. If it says each course needs an id of its own, an `id` is missing or used twice.
 

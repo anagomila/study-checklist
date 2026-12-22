@@ -86,8 +86,19 @@ function lastDayStudied(courseIndex) {
   return lastDay ?? null;
 }
 
+function wasStartedBy(courseIndex, day) {
+  return Object.keys(progress.days).some(
+    (studiedDay) =>
+      studiedDay <= day && coursesStudiedOn(studiedDay).includes(courseIndex),
+  );
+}
+
 function isUnlocked(courseIndex, day) {
-  if (courseIndex === 0) {
+  const isFirstCourse = courseIndex === 0;
+
+  // A course that was already started stays open, even when a new course is
+  // added before it in courses.json.
+  if (isFirstCourse || wasStartedBy(courseIndex, day)) {
     return true;
   }
 
@@ -98,7 +109,7 @@ function isUnlocked(courseIndex, day) {
 
 /*
   Only the last finished course can be reopened, and only while the next
-  course has no ticked days: those days would be left on a locked course.
+  course has no ticked days, so that the courses are still studied in order.
 */
 function canUndoFinish(courseIndex) {
   const nextCourseIndex = courseIndex + 1;
