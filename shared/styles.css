@@ -9,14 +9,14 @@
 /* -------------------------- Theme colours --------------------------- */
 
 :root {
-  color-scheme: light dark;
-  --background: light-dark(#faf9f6, #121212);
-  --card: light-dark(#fff, #1a1a1a);
-  --text: light-dark(#1c1b19, #ecebe7);
-  --muted: light-dark(#6b6860, #9d9a92);
-  --border: light-dark(#e9e6df, #2b2b29);
-  --track: light-dark(#eeebe4, #262624);
-  --focus-ring: light-dark(#1c1b19, #fff);
+  color-scheme: dark;
+  --background: #121212;
+  --card: #1a1a1a;
+  --text: #ecebe7;
+  --muted: #9d9a92;
+  --border: #2b2b29;
+  --track: #262624;
+  --focus-ring: #fff;
   /* script.js sets the course's colour once the page has loaded. */
   --current-course-color: var(--background);
 }
