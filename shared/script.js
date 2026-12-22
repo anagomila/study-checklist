@@ -13,6 +13,7 @@ const WEEKDAYS = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"];
 
 const DEFAULT_SETTINGS = {
   name: "",
+  title: "",
   timezone: "",
   itemName: { singular: "course", plural: "courses" },
 };
@@ -551,25 +552,30 @@ async function loadSettings() {
   const response = await fetch("../shared/settings.json", {
     cache: "no-store",
   });
-  const { name, timezone, itemName } = await response.json();
+  const { name, title, timezone, itemName } = await response.json();
 
   // With only one of the two words, the page would mix it with "course".
   const hasBothItemNames = Boolean(itemName?.singular && itemName?.plural);
 
   return {
     name: String(name ?? "").trim(),
+    title: String(title ?? "").trim(),
     timezone: String(timezone ?? "").trim(),
     itemName: hasBothItemNames ? itemName : DEFAULT_SETTINGS.itemName,
   };
 }
 
-// Without a name, the title in index.html stays as it is.
-function showName() {
-  if (!settings.name) {
+// Without a title or a name, the title in index.html stays as it is.
+function showTitle() {
+  let title = settings.title;
+  if (!title && settings.name) {
+    title = `${settings.name}'s daily study checklist`;
+  }
+
+  if (!title) {
     return;
   }
 
-  const title = `${settings.name}'s daily study checklist`;
   byId("page-title").textContent = title;
   document.title = title;
 }
@@ -603,7 +609,7 @@ function showLoadingMessage(message) {
 async function loadSettingsAndCourses() {
   // If settings.json cannot be loaded, the default settings stay.
   settings = await loadSettings().catch(() => settings);
-  showName();
+  showTitle();
   showItemName();
 
   courses = await loadCourses().catch(() => []);
