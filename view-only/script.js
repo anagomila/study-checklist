@@ -558,7 +558,7 @@ async function findLatestProgress() {
 }
 
 async function loadCourses() {
-  const response = await fetch("courses.json", { cache: "no-store" });
+  const response = await fetch("../shared/courses.json", { cache: "no-store" });
 
   return response.json();
 }

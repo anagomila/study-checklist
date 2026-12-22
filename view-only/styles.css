@@ -2,7 +2,7 @@
 
 @font-face {
   font-family: Schibsted;
-  src: url("fonts/schibsted.woff2") format("woff2");
+  src: url("../shared/fonts/schibsted.woff2") format("woff2");
   font-weight: 400 900;
 }
 
