@@ -4,7 +4,7 @@
 
 ![The view-only page on a computer, with two of seven courses finished, a nine-day streak, links to certificates and a calendar coloured by course](docs/screenshots/view-only-desktop.png)
 
-*The page you share, with sample progress.*
+*The page you share, with sample progress. [See mine live](https://anagomila.github.io/study-checklist/view-only/).*
 
 Put the link in your GitHub profile, your portfolio or a chat with friends. Visitors can:
 
