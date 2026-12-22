@@ -105,7 +105,7 @@ function finishActionHtml(courseIndex, isFinished, isOpen) {
   if (wasStudiedLater) {
     return `
       <p class="course__note course__action">
-        It was ticked on a later day, so it cannot be finished on this one.
+        It was studied on a later day, so it cannot be finished on this one.
       </p>`;
   }
 

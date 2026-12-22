@@ -19,7 +19,7 @@ const DEFAULT_SETTINGS = {
   timezone: "",
   itemName: { singular: "course", plural: "courses" },
   weekStartsOn: "monday",
-  dateLocale: "en-GB",
+  dateLocale: "en-US",
 };
 
 const byId = (id) => document.getElementById(id);
@@ -256,7 +256,7 @@ function renderProgress() {
 function courseNote(courseIndex, isFinished, isOpen) {
   const daysStudied = countDaysStudied(courseIndex);
   const dayWord = daysStudied === 1 ? "day" : "days";
-  const tickedText = `${daysStudied} ${dayWord} ticked`;
+  const daysStudiedText = `${daysStudied} ${dayWord} studied`;
 
   if (isFinished) {
     const finishedOn = formatDay(progress.finished[courseIndex], {
@@ -264,14 +264,14 @@ function courseNote(courseIndex, isFinished, isOpen) {
       month: "short",
       year: "numeric",
     });
-    return `Finished ${finishedOn}, ${tickedText}`;
+    return `Finished ${finishedOn}, ${daysStudiedText}`;
   }
 
   if (isOpen) {
     if (selectedDay === newestDay) {
-      return `In progress, ${tickedText}`;
+      return `In progress, ${daysStudiedText}`;
     }
-    return `In progress on this day, ${tickedText}`;
+    return `In progress on this day, ${daysStudiedText}`;
   }
 
   // The course is locked on the selected day, but it may be unlocked by now.
@@ -392,7 +392,7 @@ function calendarDayHtml(day) {
   const isSelected = day === selectedDay;
   const dayOfMonth = Number(day.slice(8));
 
-  // Text for screen readers, such as "Monday 14 December, Algebra".
+  // Text for screen readers, such as "Monday, December 14, Algebra".
   const dateText = formatDay(day, {
     weekday: "long",
     day: "numeric",
@@ -400,7 +400,7 @@ function calendarDayHtml(day) {
   });
   const studiedText = wasStudied
     ? studiedCourses.map(courseNameHtml).join(" and ")
-    : "not ticked";
+    : "not studied";
 
   // Courses share a day when one is finished and the next one started.
   const dayStyle = calendarDayStyle(studiedCourses.map(courseColor));
