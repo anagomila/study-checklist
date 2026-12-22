@@ -832,8 +832,15 @@ function queueServerRequest(sendRequest) {
 
 // Returns { fileName, revision, progress }, or null when the page is not
 // served by server.py: other servers answer with a "not found" page.
+// Throws if there is no answer or the server fails, since it may be server.py.
 async function fetchServerProgress() {
   const response = await fetch(SERVER_URL, { cache: "no-store" });
+
+  const isServerFailing = response.status >= 500;
+  if (isServerFailing) {
+    throw new Error("The server could not answer");
+  }
+
   const contentType = response.headers.get("Content-Type") ?? "";
 
   if (!response.ok || !contentType.includes("application/json")) {
@@ -1055,8 +1062,17 @@ async function start() {
     return;
   }
 
-  // If nothing answers at SERVER_URL, the progress is kept in this browser.
-  const serverData = await fetchServerProgress().catch(() => null);
+  let serverData;
+  try {
+    serverData = await fetchServerProgress();
+  } catch {
+    // Using this browser's progress instead could hide the server's progress.
+    byId("day-label").textContent =
+      "The progress could not be loaded. Reload the page to try again.";
+    return;
+  }
+
+  // Without server.py, the progress is kept in this browser.
   if (serverData) {
     startOnServer(serverData);
   } else {
