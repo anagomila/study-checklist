@@ -277,6 +277,23 @@ dd {
   }
 }
 
+/* ------------------------------- Goal ------------------------------- */
+
+.goal {
+  margin-bottom: 24px;
+}
+
+.goal__title {
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.goal__text {
+  margin-top: 4px;
+  overflow-wrap: break-word;
+}
+
 /* ----------------------------- Courses ------------------------------ */
 
 .course-list {

@@ -1,6 +1,7 @@
 {
   "name": "Ana Gomila",
   "title": "",
+  "goal": "To build a solid foundation in web development, then move on to more advanced full stack topics.",
   "timezone": "CET",
   "itemName": { "singular": "course", "plural": "courses" },
   "weekStartsOn": "monday",

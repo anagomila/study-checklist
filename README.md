@@ -121,6 +121,7 @@ Unless you run `server.py`, progress is saved in the browser you use, for the ad
   | --- | --- |
   | `name` | Turns the title into "[name]'s daily study checklist". Leave it empty to keep the plain title. |
   | `title` | Replaces the whole title, for example `"Ana's road to full stack"`. When it is set, `name` is not used. |
+  | `goal` | The reason behind your list of courses, in a sentence or two, shown in a card above them. Leave it empty to hide the card. |
   | `timezone` | A label, for example `"CET"`, shown as written next to "Latest update" in the view-only site. It doesn't change any date. |
   | `itemName` | The word the page uses for a course, as `{ "singular": "curriculum", "plural": "curricula" }`. Both forms are needed. The files keep their names. |
   | `weekStartsOn` | The first day of the week in the calendar: `"monday"` or `"sunday"`. |

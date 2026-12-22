@@ -15,6 +15,7 @@ const WEEKDAYS = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
 const DEFAULT_SETTINGS = {
   name: "",
   title: "",
+  goal: "",
   timezone: "",
   itemName: { singular: "course", plural: "courses" },
   weekStartsOn: "monday",
@@ -571,7 +572,7 @@ async function loadSettings() {
   const response = await fetch("../shared/settings.json", {
     cache: "no-store",
   });
-  const { name, title, timezone, itemName, weekStartsOn, dateLocale } =
+  const { name, title, goal, timezone, itemName, weekStartsOn, dateLocale } =
     await response.json();
 
   // With only one of the two words, the page would mix it with "course".
@@ -580,6 +581,7 @@ async function loadSettings() {
   return {
     name: String(name ?? "").trim(),
     title: String(title ?? "").trim(),
+    goal: String(goal ?? "").trim(),
     timezone: String(timezone ?? "").trim(),
     itemName: hasBothItemNames ? itemName : DEFAULT_SETTINGS.itemName,
     weekStartsOn: String(weekStartsOn ?? DEFAULT_SETTINGS.weekStartsOn)
@@ -604,6 +606,12 @@ function showTitle() {
 
   byId("page-title").textContent = title;
   document.title = title;
+}
+
+// The card is hidden in index.html, and stays hidden without a goal.
+function showGoal() {
+  byId("goal-text").textContent = settings.goal;
+  byId("goal-card").hidden = settings.goal === "";
 }
 
 function capitalize(text) {
@@ -636,6 +644,7 @@ async function loadSettingsAndCourses() {
   // If settings.json cannot be loaded, the default settings stay.
   settings = await loadSettings().catch(() => settings);
   showTitle();
+  showGoal();
   showItemName();
 
   courses = await loadCourses().catch(() => []);
