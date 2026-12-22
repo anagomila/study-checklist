@@ -1,15 +1,34 @@
 # Daily study checklist
 
-A small web app for working through a fixed sequence of courses: tick the days you studied, finish each course in order, and see your streaks, overall progress and a month calendar.
+**A page that shows the world what you are studying.** Share one link, and anyone can see the courses you are working through, your streaks and the days you studied. You tick off each day in a small app of your own, and upload its progress file when you want the page to catch up.
 
-It comes in two versions:
+![The view-only page on a computer, with two of seven courses finished, a nine-day streak, links to certificates and a calendar coloured by course](docs/screenshots/view-only-desktop.png)
 
-- **`interactive/`**: the app you use yourself. Your progress is saved in your browser, or on your own computer if you run the [server](#from-your-computer-with-one-progress-for-all-your-devices) that comes with it.
-- **`view-only/`**: a read-only page that shows your progress to other people, from a file exported by the interactive app.
+*The page you share, with sample progress.*
+
+Put the link in your GitHub profile, your portfolio or a chat with friends. Visitors can:
+
+- see **how far you are**: the courses finished, the one you are on and the ones still to come;
+- look through **the days you studied**, in a calendar coloured by course;
+- open **what you made**, if you add links to your certificates, repositories or projects;
+- read **the goal** behind it all, in your own words.
+
+They can look, but not change anything.
+
+## Two pages: one for you, one to share
+
+| `interactive/`: you tick your days | `view-only/`: everyone else sees them |
+| :---: | :---: |
+| <img src="docs/screenshots/interactive-phone.png" width="300" alt="The interactive app on a phone, with a tick box for today and a button to finish the current course"> | <img src="docs/screenshots/view-only-phone.png" width="300" alt="The view-only page on a phone, showing the same course as studied, with nothing to tick"> |
+
+- **`interactive/`** is the app you use yourself. Your progress is saved in your browser, or on your own computer if you run the [server](#from-your-computer-with-one-progress-for-all-your-devices) that comes with it.
+- **`view-only/`** is the page you share. It shows the progress in a file exported by the interactive app: see [Share your progress with the view-only site](#share-your-progress-with-the-view-only-site).
 
 What they have in common, such as your list of courses and your settings, is in **`shared/`**. Both need that folder next to them.
 
 Both are plain HTML, CSS and JavaScript, with no build step and nothing to install. The optional server is one Python file that needs nothing but Python.
+
+To make your own, start with [GitHub Pages](#with-github-pages), which is free and gives you the link to share.
 
 ## How it works
 
