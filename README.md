@@ -63,6 +63,7 @@ If the page doesn't load:
 
 - **Check the folder.** A page with no colours or progress means the server was started inside `interactive`. Start it from the main folder, which also contains `shared`.
 - **Type `http://` in full.** Phone browsers often try `https://` first, which this server doesn't support. Lines of garbled characters printed by the server mean that is what happened.
+- **Clear old files.** If only the title shows after an update, the browser is mixing old and new files. Clear its cached files, but not its site data: that is where your progress is.
 - **Check the computer's firewall.** It has to allow incoming connections on port 8000.
 - **Check your VPN.** A VPN on the computer may block local connections unless local network sharing is enabled in its settings.
 
