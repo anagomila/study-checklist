@@ -350,6 +350,16 @@ dd {
   font-weight: 500;
 }
 
+.course__link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.course__link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .course__note {
   margin: 2px 0 0 38px;
   color: var(--muted);

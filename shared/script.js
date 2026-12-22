@@ -65,7 +65,8 @@ function monthOf(day) {
   that are missing have their value from DEFAULT_SETTINGS.
   settings.itemName is only the word shown on the page: in the code and in the
   files, an item is always called a course.
-  "courses" comes from courses.json: [{ id, name, color }, ...].
+  "courses" comes from courses.json: [{ id, name, color, url }, ...], where
+  "url" is optional.
   progress.finished[i] is the day course "i" was finished, or null.
   progress.days[day] lists the indexes of the courses studied that day.
   "newestDay" is the last day that can be selected: today in the interactive
@@ -173,6 +174,11 @@ function courseNameHtml(courseIndex) {
   return escapeHtml(courses[courseIndex].name);
 }
 
+// An address without "https://" would open as a page of this site.
+function isWebAddress(address) {
+  return typeof address === "string" && /^https?:\/\//i.test(address);
+}
+
 function courseColor(courseIndex) {
   return courses[courseIndex].color;
 }
@@ -267,6 +273,22 @@ function courseNote(courseIndex, isFinished, isOpen) {
   return `Locked until ${courseNameHtml(courseIndex - 1)} is finished`;
 }
 
+// The course's name, as a link when the course has a web address.
+function courseTitleHtml(courseIndex) {
+  const { url } = courses[courseIndex];
+  const nameHtml = courseNameHtml(courseIndex);
+
+  if (!isWebAddress(url)) {
+    return nameHtml;
+  }
+
+  return `<a
+    class="course__link"
+    id="course-link-${courseIndex}"
+    href="${escapeHtml(url)}"
+  >${nameHtml}</a>`;
+}
+
 /*
   On the day a course is finished it is both finished and open,
   so that day still shows whether it was studied.
@@ -302,7 +324,7 @@ function courseHtml(course, courseIndex) {
     >
       <div class="course__heading">
         <span class="course__badge">${badgeContent}</span>
-        <h2 class="course__title">${courseNameHtml(courseIndex)}</h2>
+        <h2 class="course__title">${courseTitleHtml(courseIndex)}</h2>
       </div>
       <p class="course__note">${note}</p>
       ${controls}

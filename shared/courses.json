@@ -2,32 +2,43 @@
   {
     "id": "fcc-responsive-web-design",
     "name": "freeCodeCamp's Responsive Web Design",
-    "color": "#13806f"
+    "color": "#13806f",
+    "url": "https://www.freecodecamp.org/learn/responsive-web-design-v9/"
   },
   {
     "id": "fcc-javascript",
     "name": "freeCodeCamp's JavaScript",
-    "color": "#0e7fa8"
+    "color": "#0e7fa8",
+    "url": "https://www.freecodecamp.org/learn/javascript-v9/"
   },
   {
     "id": "odin-foundations",
     "name": "The Odin Project's Foundations",
-    "color": "#4361d8"
+    "color": "#4361d8",
+    "url": "https://www.theodinproject.com/paths/foundations/courses/foundations"
   },
-  { "id": "refactoring-ui", "name": "Refactoring UI", "color": "#7f4fd6" },
+  {
+    "id": "refactoring-ui",
+    "name": "Refactoring UI",
+    "color": "#7f4fd6",
+    "url": "https://refactoringui.com/"
+  },
   {
     "id": "odin-full-stack-javascript",
     "name": "The Odin Project's Full Stack JavaScript path",
-    "color": "#bf3d7c"
+    "color": "#bf3d7c",
+    "url": "https://www.theodinproject.com/paths/full-stack-javascript"
   },
   {
     "id": "full-stack-open-0-7",
     "name": "Full Stack Open, parts 0 to 7",
-    "color": "#c4551f"
+    "color": "#c4551f",
+    "url": "https://fullstackopen.com/en/"
   },
   {
     "id": "full-stack-open-8-14",
     "name": "Full Stack Open, parts 8 to 12 and 14",
-    "color": "#9a6d06"
+    "color": "#9a6d06",
+    "url": "https://fullstackopen.com/en/part8"
   }
 ]
