@@ -349,7 +349,7 @@ function calendarDayHtml(day) {
     classNames.push("calendar__day--studied");
   }
   if (day === latestDay) {
-    classNames.push("calendar__day--latest");
+    classNames.push("calendar__day--newest");
   }
   if (isSelected) {
     classNames.push("calendar__day--selected");
