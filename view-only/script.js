@@ -549,6 +549,14 @@ function showName() {
   document.title = title;
 }
 
+// The buttons are disabled in index.html, so that nothing can be shown or
+// changed before the courses and the progress have loaded.
+function enableButtons() {
+  for (const button of document.querySelectorAll("button")) {
+    button.disabled = false;
+  }
+}
+
 async function start() {
   byId("day-label").textContent = "Loading progress…";
 
@@ -576,6 +584,8 @@ async function start() {
 
   progress = progressFromFile(withCourseIds(latestFile.progress));
   latestDay = latestFile.day;
+
+  enableButtons();
   selectDay(latestDay);
 }
 

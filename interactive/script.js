@@ -978,6 +978,14 @@ function followToday() {
   }
 }
 
+// The buttons are disabled in index.html, so that nothing can be shown or
+// changed before the courses and the progress have loaded.
+function enableButtons() {
+  for (const button of document.querySelectorAll("button")) {
+    button.disabled = false;
+  }
+}
+
 async function start() {
   byId("day-label").textContent = "Loading…";
 
@@ -1004,6 +1012,8 @@ async function start() {
   } else {
     progress = loadProgress();
   }
+
+  enableButtons();
   selectDay(today);
 
   document.addEventListener("visibilitychange", () => {
