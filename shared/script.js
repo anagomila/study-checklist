@@ -65,8 +65,8 @@ function monthOf(day) {
   that are missing have their value from DEFAULT_SETTINGS.
   settings.itemName is only the word shown on the page: in the code and in the
   files, an item is always called a course.
-  "courses" comes from courses.json: [{ id, name, color, url }, ...], where
-  "url" is optional.
+  "courses" comes from courses.json:
+  [{ id, name, color, url, proofUrl, proofText }, ...]. The last three are optional.
   progress.finished[i] is the day course "i" was finished, or null.
   progress.days[day] lists the indexes of the courses studied that day.
   "newestDay" is the last day that can be selected: today in the interactive
@@ -289,6 +289,25 @@ function courseTitleHtml(courseIndex) {
   >${nameHtml}</a>`;
 }
 
+function hasProof(courseIndex) {
+  return isWebAddress(courses[courseIndex].proofUrl);
+}
+
+// A link to what came out of a finished course, such as a certificate.
+function proofLinkHtml(courseIndex) {
+  const { proofUrl, proofText } = courses[courseIndex];
+
+  return `
+    <a
+      class="proof-link"
+      id="proof-link-${courseIndex}"
+      href="${escapeHtml(proofUrl)}"
+    >
+      ${escapeHtml(proofText || "See the finished work")}
+      ${icon("next", 20)}
+    </a>`;
+}
+
 /*
   On the day a course is finished it is both finished and open,
   so that day still shows whether it was studied.
@@ -311,6 +330,8 @@ function courseHtml(course, courseIndex) {
 
   const lockedClass = isOpen || isFinished ? "" : "course--locked";
   const note = courseNote(courseIndex, isFinished, isOpen);
+  const proofLink =
+    isFinished && hasProof(courseIndex) ? proofLinkHtml(courseIndex) : "";
   const controls = courseControlsHtml(courseIndex, {
     isFinished,
     isOpen,
@@ -327,6 +348,7 @@ function courseHtml(course, courseIndex) {
         <h2 class="course__title">${courseTitleHtml(courseIndex)}</h2>
       </div>
       <p class="course__note">${note}</p>
+      ${proofLink}
       ${controls}
     </li>`;
 }

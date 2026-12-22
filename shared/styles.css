@@ -366,7 +366,8 @@ dd {
   font-size: 15px;
 }
 
-.study-status {
+.study-status,
+.proof-link {
   display: flex;
   align-items: center;
   gap: 14px;
@@ -378,7 +379,8 @@ dd {
   font-weight: 500;
 }
 
-.study-status--studied {
+.study-status--studied,
+.proof-link {
   border-color: color-mix(in srgb, var(--course-color) 35%, var(--border));
   background: color-mix(in srgb, var(--course-color) 7%, var(--card));
 }
@@ -396,6 +398,21 @@ dd {
 
 .study-status--studied .study-status__checkbox {
   background: var(--course-color);
+}
+
+.proof-link {
+  justify-content: space-between;
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.15s;
+}
+
+.proof-link:hover {
+  border-color: var(--muted);
+}
+
+.proof-link .icon {
+  flex: none;
 }
 
 /* ----------------------------- Calendar ----------------------------- */

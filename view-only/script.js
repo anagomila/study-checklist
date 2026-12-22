@@ -32,7 +32,13 @@ function studyStatusHtml(wasStudied) {
     </p>`;
 }
 
-function courseControlsHtml(courseIndex, { isOpen, wasStudied }) {
+function courseControlsHtml(courseIndex, { isFinished, isOpen, wasStudied }) {
+  // The link to the proof takes the place of the status. The calendar still
+  // shows whether the day was studied.
+  if (isFinished && hasProof(courseIndex)) {
+    return "";
+  }
+
   return isOpen ? studyStatusHtml(wasStudied) : "";
 }
 
