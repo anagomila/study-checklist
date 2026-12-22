@@ -214,6 +214,25 @@ dd {
   letter-spacing: -0.03em;
 }
 
+/* With the arrows below the date, the header needs more space between its parts. */
+@media (max-width: 1099px) {
+  .page-header__inner {
+    gap: 32px;
+  }
+
+  .page-header__top {
+    row-gap: 24px;
+  }
+
+  .page-header__day-label {
+    margin-top: 24px;
+  }
+
+  .page-header__day-title {
+    margin-top: 8px;
+  }
+}
+
 /* -------------------------- Day navigation -------------------------- */
 
 .day-nav {
@@ -239,6 +258,7 @@ dd {
 .overview {
   display: grid;
   gap: 20px;
+  padding-top: 18px; /* Looks the same as the bottom, below the text's line. */
 }
 
 @media (min-width: 800px) {
@@ -482,6 +502,11 @@ dd {
 }
 
 /* ----------------------------- Calendar ----------------------------- */
+
+/* The month's name is centred beside taller buttons, which adds space above it. */
+.calendar {
+  padding-top: 12px;
+}
 
 .calendar__header {
   display: flex;
