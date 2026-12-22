@@ -18,6 +18,7 @@ const DEFAULT_SETTINGS = {
   timezone: "",
   itemName: { singular: "course", plural: "courses" },
   weekStartsOn: "monday",
+  dateLocale: "en-GB",
 };
 
 const byId = (id) => document.getElementById(id);
@@ -50,7 +51,7 @@ function addDays(day, numberOfDays) {
 }
 
 function formatDay(day, formatOptions) {
-  return dayToDate(day).toLocaleDateString("en-GB", formatOptions);
+  return dayToDate(day).toLocaleDateString(settings.dateLocale, formatOptions);
 }
 
 // Returns the "YYYY-MM" part of a day.
@@ -557,11 +558,20 @@ async function loadCourses() {
   return response.json();
 }
 
+// Formatting a date throws an error when the locale is not written correctly.
+function isValidLocale(locale) {
+  try {
+    return Intl.getCanonicalLocales(locale).length === 1;
+  } catch {
+    return false;
+  }
+}
+
 async function loadSettings() {
   const response = await fetch("../shared/settings.json", {
     cache: "no-store",
   });
-  const { name, title, timezone, itemName, weekStartsOn } =
+  const { name, title, timezone, itemName, weekStartsOn, dateLocale } =
     await response.json();
 
   // With only one of the two words, the page would mix it with "course".
@@ -575,6 +585,9 @@ async function loadSettings() {
     weekStartsOn: String(weekStartsOn ?? DEFAULT_SETTINGS.weekStartsOn)
       .trim()
       .toLowerCase(),
+    dateLocale: isValidLocale(dateLocale)
+      ? dateLocale
+      : DEFAULT_SETTINGS.dateLocale,
   };
 }
 

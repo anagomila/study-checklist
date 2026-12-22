@@ -124,6 +124,7 @@ Unless you run `server.py`, progress is saved in the browser you use, for the ad
   | `timezone` | A label, for example `"CET"`, shown as written next to "Latest update" in the view-only site. It doesn't change any date. |
   | `itemName` | The word the page uses for a course, as `{ "singular": "curriculum", "plural": "curricula" }`. Both forms are needed. The files keep their names. |
   | `weekStartsOn` | The first day of the week in the calendar: `"monday"` or `"sunday"`. |
+  | `dateLocale` | How dates are written, as a language and country code: `"en-GB"` for "22 December 2026", `"en-US"` for "December 22, 2026". The rest of the page stays in English. |
 
 Both sites use these two files, so you only edit them once.
 

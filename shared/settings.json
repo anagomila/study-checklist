@@ -3,5 +3,6 @@
   "title": "",
   "timezone": "CET",
   "itemName": { "singular": "course", "plural": "courses" },
-  "weekStartsOn": "monday"
+  "weekStartsOn": "monday",
+  "dateLocale": "en-GB"
 }
