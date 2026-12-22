@@ -79,35 +79,59 @@
               <p class="page-header__day-label" id="day-label"></p>
               <p class="page-header__day-title" id="day-title"></p>
             </div>
-
-            <!-- ------------------- Day navigation -------------------- -->
-
-            <div class="day-nav" role="group" aria-label="Choose a day">
-              <button
-                class="button button--icon"
-                id="previous-day"
-                aria-label="Previous day"
-              >
-                <svg class="icon" width="20" height="20" aria-hidden="true">
-                  <use href="#icon-previous" />
-                </svg>
-              </button>
-
-              <button
-                class="button button--icon"
-                id="next-day"
-                aria-label="Next day"
-              >
-                <svg class="icon" width="20" height="20" aria-hidden="true">
-                  <use href="#icon-next" />
-                </svg>
-              </button>
-
-              <button class="button" id="back-to-newest-day" hidden>
-                Back to today
-              </button>
-            </div>
           </div>
+
+          <!-- -------------------- Day navigation --------------------- -->
+
+          <div class="day-nav" role="group" aria-label="Choose a day">
+            <button
+              class="button button--icon"
+              id="previous-day"
+              aria-label="Previous day"
+            >
+              <svg class="icon" width="20" height="20" aria-hidden="true">
+                <use href="#icon-previous" />
+              </svg>
+            </button>
+
+            <button
+              class="button button--icon"
+              id="next-day"
+              aria-label="Next day"
+            >
+              <svg class="icon" width="20" height="20" aria-hidden="true">
+                <use href="#icon-next" />
+              </svg>
+            </button>
+
+            <button class="button day-nav__back" id="back-to-newest-day" hidden>
+              Back to today
+            </button>
+          </div>
+        </div>
+
+        <div class="card overview">
+          <!-- -------------------- Course progress -------------------- -->
+
+          <section
+            class="progress"
+            id="progress-card"
+            aria-label="Course progress"
+          >
+            <p class="progress__text">
+              <b class="progress__summary" id="progress-summary"></b>
+              <span class="progress__percent" id="progress-percent"></span>
+            </p>
+
+            <div
+              class="progress__bar"
+              id="progress-bar"
+              role="progressbar"
+              aria-label="Courses finished"
+            ></div>
+
+            <p class="progress__current-course" id="current-course"></p>
+          </section>
 
           <!-- --------------------- Streak stats ---------------------- -->
 
@@ -128,28 +152,6 @@
             </div>
           </dl>
         </div>
-
-        <!-- --------------------- Course progress --------------------- -->
-
-        <section
-          class="card progress"
-          id="progress-card"
-          aria-label="Course progress"
-        >
-          <p class="progress__text">
-            <b class="progress__summary" id="progress-summary"></b>
-            <span class="progress__percent" id="progress-percent"></span>
-          </p>
-
-          <div
-            class="progress__bar"
-            id="progress-bar"
-            role="progressbar"
-            aria-label="Courses finished"
-          ></div>
-
-          <p class="progress__current-course" id="current-course"></p>
-        </section>
       </div>
     </header>
 

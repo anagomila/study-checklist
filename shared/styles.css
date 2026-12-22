@@ -129,11 +129,11 @@ dd {
 /* -------------- Page that is loading or failed to load -------------- */
 
 /* Only the title and the message below it are shown: */
-.page--not-loaded :is(.day-nav, .stats, .progress, .page-content) {
+.page--not-loaded :is(.day-nav, .overview, .page-content) {
   display: none;
 }
 
-/* --------- Header: selected day, streaks, overall progress ---------- */
+/* ------------- Header: selected day and overall progress ------------ */
 
 .page-header {
   padding-top: clamp(28px, 5vw, 56px);
@@ -145,11 +145,18 @@ dd {
 }
 
 .page-header__top {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 24px 40px;
+  display: grid;
+  gap: 16px 40px;
+}
+
+/* From this width, the longest date fits beside the arrows and "Back to…". */
+@media (min-width: 1100px) {
+  .page-header__top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
 }
 
 .page-header__title {
@@ -180,7 +187,29 @@ dd {
 .day-nav {
   display: flex;
   gap: 6px;
-  margin-top: 16px;
+}
+
+/* When the arrows are at the right of the page, "Back to…" goes before them, so
+   that they do not move when it appears. */
+@media (min-width: 1100px) {
+  .day-nav__back {
+    order: -1;
+  }
+}
+
+/* ----------- Overview: course progress beside the streaks ----------- */
+
+.overview {
+  display: grid;
+  gap: 20px;
+}
+
+@media (min-width: 800px) {
+  .overview {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 28px;
+  }
 }
 
 /* --------------------------- Streak stats --------------------------- */
@@ -188,6 +217,16 @@ dd {
 .stats {
   display: flex;
   gap: 32px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+@media (min-width: 800px) {
+  .stats {
+    padding: 12px 8px 12px 28px;
+    border-top: 0;
+    border-left: 1px solid var(--border);
+  }
 }
 
 /* Shows each number above its label: */
