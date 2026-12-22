@@ -25,6 +25,7 @@ import json
 import os
 import re
 import threading
+from datetime import date, timedelta
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
@@ -61,6 +62,14 @@ def find_newest_file_name():
 
     # The names only differ in the day, so the highest name is the newest day.
     return max(progress_file_names, default=None)
+
+
+def delete_files_newer_than(kept_file_name):
+    for file_name in os.listdir(PROGRESS_FOLDER):
+        is_progress_file = re.fullmatch(PROGRESS_FILE_PATTERN, file_name)
+
+        if is_progress_file and file_name > kept_file_name:
+            (PROGRESS_FOLDER / file_name).unlink()
 
 
 def revision_of(file_content):
@@ -142,7 +151,15 @@ def save_progress(request):
         if saved["fileName"] is not None:
             file_name = max(file_name, saved["fileName"])
 
+        # A device whose clock is ahead must not date the file too far in the
+        # future: the view-only site only looks for files up to tomorrow.
+        tomorrow = date.today() + timedelta(days=1)
+        file_name = min(file_name, progress_file_name(tomorrow.isoformat()))
+
         revision = write_progress_file(file_name, request["progress"])
+
+        # Any file dated later is older progress, which this save replaces.
+        delete_files_newer_than(file_name)
 
         return 200, {"fileName": file_name, "revision": revision}
 
