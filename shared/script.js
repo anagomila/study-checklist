@@ -264,14 +264,14 @@ function courseNote(courseIndex, isFinished, isOpen) {
       month: "short",
       year: "numeric",
     });
-    return `Finished ${finishedOn}, ${daysStudiedText}`;
+    return `Finished ${finishedOn} · ${daysStudiedText}`;
   }
 
   if (isOpen) {
     if (selectedDay === newestDay) {
-      return `In progress, ${daysStudiedText}`;
+      return `In progress · ${daysStudiedText}`;
     }
-    return `In progress on this day, ${daysStudiedText}`;
+    return `In progress on this day · ${daysStudiedText}`;
   }
 
   // The course is locked on the selected day, but it may be unlocked by now.
