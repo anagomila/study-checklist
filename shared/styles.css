@@ -347,13 +347,13 @@ dd {
 /* -------------- Main: course list beside the calendar --------------- */
 
 .page-content {
-  padding-block: clamp(28px, 4vw, 48px) 64px;
+  padding-block: 28px 64px;
 }
 
 .page-content__inner {
   display: grid;
   grid-template-columns: 1.4fr 1fr;
-  gap: 40px clamp(32px, 5vw, 64px);
+  gap: 40px 28px;
   align-items: start;
 }
 
