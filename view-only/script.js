@@ -564,7 +564,7 @@ async function loadCourses() {
 }
 
 async function loadSettings() {
-  const response = await fetch("settings.json", { cache: "no-store" });
+  const response = await fetch("../shared/settings.json", { cache: "no-store" });
   const { name, timezone } = await response.json();
 
   return {

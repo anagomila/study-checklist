@@ -1036,7 +1036,7 @@ async function loadCourses() {
 }
 
 async function loadSettings() {
-  const response = await fetch("settings.json", { cache: "no-store" });
+  const response = await fetch("../shared/settings.json", { cache: "no-store" });
   const { name } = await response.json();
 
   return { name: String(name ?? "").trim() };
