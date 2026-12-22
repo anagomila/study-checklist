@@ -9,13 +9,15 @@
     what goes below a course's note.
 */
 
-const WEEKDAYS = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"];
+// In the order of getDay(), which counts from Sunday.
+const WEEKDAYS = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
 
 const DEFAULT_SETTINGS = {
   name: "",
   title: "",
   timezone: "",
   itemName: { singular: "course", plural: "courses" },
+  weekStartsOn: "monday",
 };
 
 const byId = (id) => document.getElementById(id);
@@ -389,8 +391,9 @@ function renderCalendar() {
   );
   const daysInMonth = lastDate.getDate();
 
-  // getDay() counts from Sunday, but the calendar's weeks start on Monday.
-  const emptyCellsBeforeFirstDay = (firstDate.getDay() + 6) % 7;
+  // Weekdays are numbers from 0 (Sunday) to 6 (Saturday), as in getDay().
+  const firstWeekday = settings.weekStartsOn === "sunday" ? 0 : 1;
+  const emptyCellsBeforeFirstDay = (firstDate.getDay() - firstWeekday + 7) % 7;
 
   byId("month-title").textContent = formatDay(firstDay, {
     month: "long",
@@ -398,10 +401,16 @@ function renderCalendar() {
   });
   byId("next-month").disabled = shownMonth >= monthOf(newestDay);
 
-  const weekdaysHtml = WEEKDAYS.map(
-    (weekday) =>
-      `<span class="calendar__weekday" aria-hidden="true">${weekday}</span>`,
-  ).join("");
+  const orderedWeekdays = [
+    ...WEEKDAYS.slice(firstWeekday),
+    ...WEEKDAYS.slice(0, firstWeekday),
+  ];
+  const weekdaysHtml = orderedWeekdays
+    .map(
+      (weekday) =>
+        `<span class="calendar__weekday" aria-hidden="true">${weekday}</span>`,
+    )
+    .join("");
 
   const emptyCellsHtml = "<span></span>".repeat(emptyCellsBeforeFirstDay);
 
@@ -552,7 +561,8 @@ async function loadSettings() {
   const response = await fetch("../shared/settings.json", {
     cache: "no-store",
   });
-  const { name, title, timezone, itemName } = await response.json();
+  const { name, title, timezone, itemName, weekStartsOn } =
+    await response.json();
 
   // With only one of the two words, the page would mix it with "course".
   const hasBothItemNames = Boolean(itemName?.singular && itemName?.plural);
@@ -562,6 +572,9 @@ async function loadSettings() {
     title: String(title ?? "").trim(),
     timezone: String(timezone ?? "").trim(),
     itemName: hasBothItemNames ? itemName : DEFAULT_SETTINGS.itemName,
+    weekStartsOn: String(weekStartsOn ?? DEFAULT_SETTINGS.weekStartsOn)
+      .trim()
+      .toLowerCase(),
   };
 }
 
