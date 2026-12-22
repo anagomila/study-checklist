@@ -126,6 +126,13 @@ dd {
   }
 }
 
+/* -------------- Page that is loading or failed to load -------------- */
+
+/* Only the title and the message below it are shown: */
+.page--not-loaded :is(.day-nav, .stats, .progress, .page-content) {
+  display: none;
+}
+
 /* --------- Header: selected day, streaks, overall progress ---------- */
 
 .page-header {

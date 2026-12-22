@@ -13,7 +13,7 @@
     <link rel="stylesheet" href="styles.css" />
   </head>
 
-  <body>
+  <body class="page--not-loaded">
     <!-- ---------------------------- Icons ---------------------------- -->
 
     <svg hidden>
@@ -57,7 +57,6 @@
                 class="button button--icon"
                 id="previous-day"
                 aria-label="Previous day"
-                disabled
               >
                 <svg class="icon" width="20" height="20" aria-hidden="true">
                   <use href="#icon-previous" />
@@ -68,7 +67,6 @@
                 class="button button--icon"
                 id="next-day"
                 aria-label="Next day"
-                disabled
               >
                 <svg class="icon" width="20" height="20" aria-hidden="true">
                   <use href="#icon-next" />
@@ -146,7 +144,6 @@
                 class="button button--icon button--borderless"
                 id="previous-month"
                 aria-label="Previous month"
-                disabled
               >
                 <svg class="icon" width="20" height="20" aria-hidden="true">
                   <use href="#icon-previous" />
@@ -157,7 +154,6 @@
                 class="button button--icon button--borderless"
                 id="next-month"
                 aria-label="Next month"
-                disabled
               >
                 <svg class="icon" width="20" height="20" aria-hidden="true">
                   <use href="#icon-next" />
@@ -189,8 +185,8 @@
             </p>
 
             <div class="data__actions">
-              <button class="button" id="export-progress" disabled>Export</button>
-              <button class="button" id="import-progress" disabled>Import</button>
+              <button class="button" id="export-progress">Export</button>
+              <button class="button" id="import-progress">Import</button>
 
               <input
                 type="file"

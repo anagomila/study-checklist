@@ -584,12 +584,11 @@ function showName() {
   document.title = title;
 }
 
-// The buttons are disabled in index.html, so that nothing can be shown or
-// changed before the courses and the progress have loaded.
-function enableButtons() {
-  for (const button of document.querySelectorAll("button")) {
-    button.disabled = false;
-  }
+// index.html starts with this class, which hides everything but the title and
+// the message below it. If loading fails, the class stays, so that the page does
+// not show empty cards.
+function showLoadedPage() {
+  document.body.classList.remove("page--not-loaded");
 }
 
 async function start() {
@@ -626,8 +625,8 @@ async function start() {
 
   latestDay = latestFile.day;
 
-  enableButtons();
   selectDay(latestDay);
+  showLoadedPage();
 }
 
 start();
