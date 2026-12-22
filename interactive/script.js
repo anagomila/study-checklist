@@ -154,6 +154,19 @@ function icon(name, size) {
   );
 }
 
+// Lets a text contain characters that have a meaning in HTML, such as < and ".
+function escapeHtml(text) {
+  return String(text)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+}
+
+function courseNameHtml(courseIndex) {
+  return escapeHtml(courses[courseIndex].name);
+}
+
 function courseColor(courseIndex) {
   return courses[courseIndex].color;
 }
@@ -245,8 +258,7 @@ function courseNote(courseIndex, isFinished, isOpen) {
     return "Not unlocked yet on this day";
   }
 
-  const previousCourse = courses[courseIndex - 1];
-  return `Locked until ${previousCourse.name} is finished`;
+  return `Locked until ${courseNameHtml(courseIndex - 1)} is finished`;
 }
 
 function studyStatusHtml(courseIndex, wasStudied) {
@@ -352,7 +364,7 @@ function courseHtml(course, courseIndex) {
     >
       <div class="course__heading">
         <span class="course__badge">${badgeContent}</span>
-        <h2 class="course__title">${course.name}</h2>
+        <h2 class="course__title">${courseNameHtml(courseIndex)}</h2>
       </div>
       <p class="course__note">${note}</p>
       ${studyStatus}
@@ -396,7 +408,7 @@ function calendarDayHtml(day) {
     month: "long",
   });
   const studiedText = wasStudied
-    ? studiedCourses.map((courseIndex) => courses[courseIndex].name).join(" and ")
+    ? studiedCourses.map(courseNameHtml).join(" and ")
     : "not ticked";
 
   // Courses share a day when one is finished and the next one started.
