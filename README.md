@@ -84,7 +84,7 @@ What is different with the server:
 - **Progress is saved on the computer**, in `view-only/progress-files/`, as the same file that Export makes. There is one file for each day you change something. Only the newest counts, so older ones can be deleted.
 - **The view-only page keeps up by itself**, at the same address ending in `/view-only/`. The copy on GitHub Pages doesn't: upload or commit the newest file to update it.
 - **Progress you already had moves over.** If the folder is empty the first time, the progress saved in the browser you open the app with is sent to the server.
-- **A device shows changes made on another** when you come back to it. If you change something on a device that had not caught up yet, it tells you, shows the newer progress and drops that one change.
+- **A device shows changes made on another** when you come back to it. If you change something on a device that had not caught up yet, it tells you, shows the newer progress and drops the changes that device had not saved yet.
 - **The computer has to be on**, with the server running. If it stops, the app says it could not save, and saves again once the server is back.
 - **There is no password.** Anyone on the same network who opens the address can change your progress, so use it on a network you trust.
 

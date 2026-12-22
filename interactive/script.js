@@ -816,6 +816,9 @@ byId("import-file").addEventListener("change", (event) => {
 let serverRevision = "";
 let isSaveFailing = false;
 
+// True while this page has changes that have not been sent to the server.
+let hasUnsavedChanges = false;
+
 // Each request waits for the one before it, so a save always sends the
 // revision that the previous save received.
 let serverQueue = Promise.resolve();
@@ -859,6 +862,14 @@ function useServerProgress(serverData) {
 }
 
 async function sendProgress() {
+  // An earlier request already sent these changes, or they were dropped.
+  if (!hasUnsavedChanges) {
+    return;
+  }
+
+  // A change made while this request is on its way sets this to true again.
+  hasUnsavedChanges = false;
+
   try {
     const response = await fetch(SERVER_URL, {
       method: "PUT",
@@ -872,12 +883,17 @@ async function sendProgress() {
 
     const wasChangedElsewhere = response.status === 409;
     if (wasChangedElsewhere) {
+      const serverData = await response.json();
+
       isSaveFailing = false;
-      useServerProgress(await response.json());
-      render();
+      hasUnsavedChanges = false;
       showDataStatus(
-        "The progress was changed on another device. This page now shows it, without your last change.",
+        "The progress was changed on another device. This page now shows it, without the changes you made here since the last save.",
       );
+
+      // Comes after the message above, to replace it if the progress is unreadable.
+      useServerProgress(serverData);
+      render();
       return;
     }
 
@@ -895,6 +911,7 @@ async function sendProgress() {
   } catch {
     // The changes stay on the page and are sent again with the next save.
     isSaveFailing = true;
+    hasUnsavedChanges = true;
     showDataStatus(
       "Could not save on the server. Check that it is running: your changes are only on this page.",
     );
@@ -902,19 +919,27 @@ async function sendProgress() {
 }
 
 function saveToServer() {
+  hasUnsavedChanges = true;
   queueServerRequest(sendProgress);
 }
 
 // Shows what another device has saved since this page last asked.
 async function loadServerChanges() {
   // Changes that are only on this page go first, so they are not lost.
-  if (isSaveFailing) {
+  if (hasUnsavedChanges) {
     await sendProgress();
     return;
   }
 
   try {
     const serverData = await fetchServerProgress();
+
+    // A change made while waiting for the answer has its own save in the queue.
+    // Replacing the progress now would drop that change without a message.
+    if (hasUnsavedChanges) {
+      return;
+    }
+
     if (serverData && serverData.revision !== serverRevision) {
       useServerProgress(serverData);
       render();
