@@ -283,6 +283,23 @@ function renderCourses() {
 
 /* ----------------------------- Calendar ----------------------------- */
 
+// Returns a diagonal stripe for each colour, or a plain colour for just one.
+function calendarDayBackground(colors) {
+  if (colors.length === 0) {
+    return "";
+  }
+
+  const stripeWidth = 100 / colors.length;
+  const stripes = colors.map((color, stripeIndex) => {
+    const start = stripeWidth * stripeIndex;
+    const end = start + stripeWidth;
+
+    return `${color} ${start}% ${end}%`;
+  });
+
+  return `background: linear-gradient(135deg, ${stripes.join(", ")})`;
+}
+
 function calendarDayHtml(day) {
   const studiedCourses = coursesStudiedOn(day);
   const wasStudied = studiedCourses.length > 0;
@@ -299,15 +316,10 @@ function calendarDayHtml(day) {
     ? studiedCourses.map((courseIndex) => courses[courseIndex].name).join(" and ")
     : "not ticked";
 
-  // Two courses share a day when one is finished and the next one started.
-  const [firstColor, secondColor] = studiedCourses.map(courseColor);
-  let backgroundStyle = "";
-  if (secondColor) {
-    const gradient = `linear-gradient(135deg, ${firstColor} 50%, ${secondColor} 50%)`;
-    backgroundStyle = `background: ${gradient}`;
-  } else if (firstColor) {
-    backgroundStyle = `background: ${firstColor}`;
-  }
+  // Courses share a day when one is finished and the next one started.
+  const backgroundStyle = calendarDayBackground(
+    studiedCourses.map(courseColor),
+  );
 
   const classNames = ["button", "calendar__day"];
   if (wasStudied) {
