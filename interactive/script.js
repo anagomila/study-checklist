@@ -49,6 +49,8 @@ function monthOf(day) {
   progress.days[day] lists the indexes of the courses studied that day.
   "progress" is kept in the format of the exported file: in localStorage,
   or on the server when server.py serves the page ("isOnServer").
+  "isProgressUnreadable" is true when the saved progress is damaged. Nothing can
+  be changed then, because saving would overwrite what is left of it.
 */
 
 let settings = { name: "" };
@@ -58,6 +60,7 @@ let today = dateToDay(new Date());
 let selectedDay = today;
 let shownMonth = monthOf(today);
 let isOnServer = false;
+let isProgressUnreadable = false;
 
 /* ------------------------- Progress queries ------------------------- */
 
@@ -248,6 +251,7 @@ function courseNote(courseIndex, isFinished, isOpen) {
 function studyStatusHtml(courseIndex, wasStudied) {
   const studiedClass = wasStudied ? "study-status--studied" : "";
   const checkedAttribute = wasStudied ? "checked" : "";
+  const disabledAttribute = isProgressUnreadable ? "disabled" : "";
   const labelText =
     selectedDay === today ? "Studied today" : "Studied on this day";
 
@@ -259,6 +263,7 @@ function studyStatusHtml(courseIndex, wasStudied) {
         id="tick-${courseIndex}"
         data-course="${courseIndex}"
         ${checkedAttribute}
+        ${disabledAttribute}
       />
       <span class="study-status__checkbox">${icon("check", 16)}</span>
       ${labelText}
@@ -270,6 +275,10 @@ function studyStatusHtml(courseIndex, wasStudied) {
   the button when one replaces the other.
 */
 function finishActionHtml(courseIndex, isFinished, isOpen) {
+  if (isProgressUnreadable) {
+    return "";
+  }
+
   if (isFinished && canUndoFinish(courseIndex)) {
     return `
       <button
@@ -711,6 +720,8 @@ function emptyProgress() {
 }
 
 function loadProgress() {
+  isProgressUnreadable = false;
+
   try {
     const savedJson = localStorage.getItem(STORAGE_KEY);
     if (!savedJson) {
@@ -718,14 +729,22 @@ function loadProgress() {
     }
     return readProgress(JSON.parse(savedJson));
   } catch {
+    isProgressUnreadable = true;
     showDataStatus(
-      "The saved progress could not be read. Import a file to restore it.",
+      "The saved progress could not be read. Nothing can be changed until you import a file.",
     );
     return emptyProgress();
   }
 }
 
 function exportProgress() {
+  if (isProgressUnreadable) {
+    showDataStatus(
+      "There is nothing to export: the saved progress could not be read.",
+    );
+    return;
+  }
+
   const fileName = `study-checklist-${dateToDay(new Date())}.json`;
   const fileContent = JSON.stringify(progressToFile(), null, 2) + "\n";
 
@@ -761,6 +780,7 @@ async function importProgress(file) {
   }
 
   progress = importedProgress;
+  isProgressUnreadable = false;
   saveProgress();
   showDataStatus(`Imported ${file.name}`);
   selectDay(today);
@@ -819,6 +839,7 @@ async function fetchServerProgress() {
 
 function useServerProgress(serverData) {
   serverRevision = serverData.revision;
+  isProgressUnreadable = false;
 
   // The server has no progress file yet.
   if (serverData.fileName === null) {
@@ -829,10 +850,11 @@ function useServerProgress(serverData) {
   try {
     progress = readProgress(serverData.progress);
   } catch {
-    showDataStatus(
-      "The progress on the server could not be read. Import a file to restore it.",
-    );
     progress = emptyProgress();
+    isProgressUnreadable = true;
+    showDataStatus(
+      "The progress on the server could not be read. Nothing can be changed until you import a file.",
+    );
   }
 }
 
