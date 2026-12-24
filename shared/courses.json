@@ -1,15 +1,9 @@
 [
   {
     "id": "fcc-responsive-web-design",
-    "name": "freeCodeCamp's Responsive Web Design",
+    "name": "freeCodeCamp's Web Design with HTML, CSS, and JavaScript",
     "color": "#13806f",
-    "url": "https://www.freecodecamp.org/learn/responsive-web-design-v9/"
-  },
-  {
-    "id": "fcc-javascript",
-    "name": "freeCodeCamp's JavaScript",
-    "color": "#0e7fa8",
-    "url": "https://www.freecodecamp.org/learn/javascript-v9/"
+    "url": "https://www.freecodecamp.org/learn/html-css-javascript/"
   },
   {
     "id": "odin-foundations",
